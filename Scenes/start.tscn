@@ -1,0 +1,796 @@
+[gd_scene format=3 uid="uid://di0jp2o67u110"]
+
+[ext_resource type="Texture2D" uid="uid://bvyn7348mshqk" path="res://Assets/Images/pixelart_starfield_corona.png" id="1_3bxa3"]
+[ext_resource type="Script" uid="uid://p0i3owfn8anh" path="res://Scripts/start.gd" id="1_5ogh5"]
+[ext_resource type="Texture2D" uid="uid://cur17gm32v8mv" path="res://Assets/Sprites/sci_fi_fleet_v1_free/png/ships/ship_terran_fighter_01.png" id="3_5bn4p"]
+[ext_resource type="Texture2D" uid="uid://rffejoa1kdu4" path="res://Assets/Sprites/free-pixel-art-enemy-spaceship-2d-sprites/PNG_Animations/Exhaust/Ship5/Normal_flight/Ship5_normal_flight_002.png" id="3_7pwkw"]
+[ext_resource type="FontFile" uid="uid://c38y7h8bvihru" path="res://Assets/Fonts/PixelMiddle.ttf" id="3_lb6bl"]
+[ext_resource type="Texture2D" uid="uid://lihaxrr2crfn" path="res://Assets/Sprites/free-pixel-art-enemy-spaceship-2d-sprites/PNG_Animations/Exhaust/Ship5/Normal_flight/Ship5_normal_flight_003.png" id="4_5bn4p"]
+[ext_resource type="Texture2D" uid="uid://6xpounqd6gp" path="res://Assets/Sprites/Neon_Circuit_UI_Free_Sample/sprites_1x/buttons/button_square_disabled.png" id="4_lb6bl"]
+[ext_resource type="Texture2D" uid="uid://bpkojs4em4qxk" path="res://Assets/Sprites/free-pixel-art-enemy-spaceship-2d-sprites/PNG_Animations/Exhaust/Ship5/Normal_flight/Ship5_normal_flight_004.png" id="5_qmsyr"]
+[ext_resource type="Texture2D" uid="uid://fgglpugx8obh" path="res://Assets/Sprites/free-pixel-art-enemy-spaceship-2d-sprites/PNG_Animations/Exhaust/Ship5/Normal_flight/Ship5_normal_flight_006.png" id="6_knwj7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vywj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_7pwkw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5bn4p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_qmsyr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_knwj7")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="start" type="Node2D" unique_id=1124134342]
+script = ExtResource("1_5ogh5")
+
+[node name="PixelartStarfieldCorona" type="Sprite2D" parent="." unique_id=1065352019]
+position = Vector2(964, 119.00018)
+rotation = 1.5707964
+scale = Vector2(6.1484375, 6.1484375)
+texture = ExtResource("1_3bxa3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=600001438]
+offset_top = 536.0
+offset_right = 640.0
+offset_bottom = 1080.0
+color = Color(0.02745098, 0.023529412, 0.05882353, 0.8235294)
+
+[node name="Ship" type="CenterContainer" parent="." unique_id=1792169899]
+offset_right = 640.0
+offset_bottom = 420.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Ship" unique_id=2083140914]
+position = Vector2(327, 263)
+texture = ExtResource("3_5bn4p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Ship" unique_id=2005919940]
+visible = false
+position = Vector2(177, 166)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_1vywj")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.015178313
+
+[node name="Player Stats" type="VBoxContainer" parent="." unique_id=1679639836]
+custom_maximum_size = Vector2(600, 600)
+offset_left = 30.0
+offset_top = 550.0
+offset_right = 230.0
+offset_bottom = 686.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Player Stats" unique_id=773931679]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Hull" type="Label" parent="Player Stats/HBoxContainer" unique_id=1913609122]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 35
+text = "Hull: "
+
+[node name="HullValue" type="Label" parent="Player Stats/HBoxContainer" unique_id=801576882]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 35
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Player Stats" unique_id=2071743304]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Shield" type="Label" parent="Player Stats/HBoxContainer2" unique_id=1609513922]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 35
+text = "Shield: "
+
+[node name="ShieldValue" type="Label" parent="Player Stats/HBoxContainer2" unique_id=1202654114]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 35
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Player Stats" unique_id=76217990]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Evade" type="Label" parent="Player Stats/HBoxContainer3" unique_id=861173405]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 35
+text = "Evade: "
+
+[node name="EvadeValue" type="Label" parent="Player Stats/HBoxContainer3" unique_id=918863994]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 35
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Player Stats" unique_id=65900683]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Profit" type="Label" parent="Player Stats/HBoxContainer4" unique_id=396031726]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 35
+text = "Profit: "
+
+[node name="ProfitValue" type="Label" parent="Player Stats/HBoxContainer4" unique_id=1502102357]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 35
+
+[node name="Crew" type="CenterContainer" parent="." unique_id=650531631]
+visible = false
+custom_minimum_size = Vector2(1280, 1080)
+offset_left = 640.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="ColorRect" type="ColorRect" parent="Crew" unique_id=1526137454]
+custom_minimum_size = Vector2(1280, 1080)
+layout_mode = 2
+color = Color(0.02745098, 0.023529412, 0.05882353, 0.8235294)
+
+[node name="Label" type="Label" parent="Crew" unique_id=1499386998]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -500)
+offset_transform_visual_only = false
+theme_override_colors/font_color = Color(0.5372549, 0.5254902, 0.7058824, 1)
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 75
+text = "Choose your crew"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="Crew" unique_id=1055449511]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 500)
+offset_transform_visual_only = false
+theme_override_colors/font_color = Color(0.6186136, 0, 0.1749174, 1)
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 75
+text = "Continue"
+flat = true
+
+[node name="Weapons" type="CenterContainer" parent="." unique_id=609540304]
+offset_left = 640.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="ColorRect" type="ColorRect" parent="Weapons" unique_id=654376721]
+custom_minimum_size = Vector2(1280, 1080)
+layout_mode = 2
+color = Color(0.02745098, 0.023529412, 0.05882353, 0.8235294)
+
+[node name="Label" type="Label" parent="Weapons" unique_id=2013079116]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -500)
+offset_transform_visual_only = false
+theme_override_colors/font_color = Color(0.5372549, 0.5254902, 0.7058824, 1)
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 75
+text = "Choose your weapon"
+horizontal_alignment = 1
+
+[node name="Start Run" type="Button" parent="Weapons" unique_id=14959203]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 500)
+offset_transform_visual_only = false
+theme_override_colors/font_color = Color(0.6186136, 0, 0.1749174, 1)
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 75
+text = "Start Run"
+flat = true
+
+[node name="WeaponGrid" type="GridContainer" parent="Weapons" unique_id=508821313]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Deko-UI" type="Node" parent="." unique_id=585797913]
+
+[node name="Horizontal" type="Node" parent="Deko-UI" unique_id=1659639824]
+
+[node name="ButtonSquareDisabled" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1841455614]
+position = Vector2(8, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled2" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=550202311]
+position = Vector2(21, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled3" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1290743824]
+position = Vector2(34, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled4" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1814360292]
+position = Vector2(47, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled5" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=877592693]
+position = Vector2(60, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled6" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=846607670]
+position = Vector2(73, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled7" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=572435415]
+position = Vector2(86, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled8" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1947556006]
+position = Vector2(99, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled9" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=492474517]
+position = Vector2(112, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled10" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1276555179]
+position = Vector2(125, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled11" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1011919687]
+position = Vector2(138, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled12" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=564668607]
+position = Vector2(151, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled13" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=615964881]
+position = Vector2(164, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled14" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1968861185]
+position = Vector2(177, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled15" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=26476051]
+position = Vector2(190, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled16" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=146122038]
+position = Vector2(203, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled17" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=518468397]
+position = Vector2(216, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled18" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=298788626]
+position = Vector2(229, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled19" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1315561562]
+position = Vector2(242, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled20" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1077842349]
+position = Vector2(255, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled21" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=367678007]
+position = Vector2(268, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled22" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1674414467]
+position = Vector2(281, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled23" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=526665715]
+position = Vector2(294, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled24" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1661306263]
+position = Vector2(307, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled25" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1730536853]
+position = Vector2(320, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled26" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=365362264]
+position = Vector2(333, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled27" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=703041868]
+position = Vector2(346, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled28" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=93799456]
+position = Vector2(359, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled29" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=960373293]
+position = Vector2(372, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled30" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1701391431]
+position = Vector2(385, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled31" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=605300049]
+position = Vector2(398, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled32" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=172705382]
+position = Vector2(411, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled33" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1638812781]
+position = Vector2(424, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled34" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1254098136]
+position = Vector2(437, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled35" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=165404797]
+position = Vector2(450, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled36" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=99159614]
+position = Vector2(463, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled37" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1379464737]
+position = Vector2(476, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled38" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=300408455]
+position = Vector2(489, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled39" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=234398972]
+position = Vector2(502, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled40" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=143639743]
+position = Vector2(515, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled41" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=2116490767]
+position = Vector2(528, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled42" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=2081863166]
+position = Vector2(541, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled43" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=2002122745]
+position = Vector2(554, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled44" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1203775086]
+position = Vector2(567, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled45" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1181242226]
+position = Vector2(580, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled46" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1051390053]
+position = Vector2(593, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled47" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=336397383]
+position = Vector2(606, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled48" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1639018919]
+position = Vector2(619, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled49" type="Sprite2D" parent="Deko-UI/Horizontal" unique_id=1708410882]
+position = Vector2(632, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="Vertikal" type="Node" parent="Deko-UI" unique_id=732511364]
+
+[node name="ButtonSquareDisabled50" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1867023695]
+position = Vector2(645, 6)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled51" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=176782913]
+position = Vector2(645, 18)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled52" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=827111286]
+position = Vector2(645, 30)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled53" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=473273847]
+position = Vector2(645, 42)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled54" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=251756573]
+position = Vector2(645, 54)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled55" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=82953376]
+position = Vector2(645, 66)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled56" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1155886508]
+position = Vector2(645, 78)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled57" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=308665307]
+position = Vector2(645, 90)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled58" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=964660591]
+position = Vector2(645, 102)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled59" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1118387415]
+position = Vector2(645, 114)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled60" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1015928082]
+position = Vector2(645, 126)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled61" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1680662555]
+position = Vector2(645, 138)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled62" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1130350966]
+position = Vector2(645, 150)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled63" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1010037730]
+position = Vector2(645, 162)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled64" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1094297733]
+position = Vector2(645, 174)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled65" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=86044460]
+position = Vector2(645, 186)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled66" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=363402839]
+position = Vector2(645, 198)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled67" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1938610198]
+position = Vector2(645, 210)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled68" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1161242297]
+position = Vector2(645, 222)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled69" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=2028031003]
+position = Vector2(645, 234)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled70" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=530752161]
+position = Vector2(645, 246)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled71" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=106911443]
+position = Vector2(645, 258)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled72" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1006964016]
+position = Vector2(645, 270)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled73" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1259171448]
+position = Vector2(645, 282)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled74" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1963175881]
+position = Vector2(645, 294)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled75" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1469446753]
+position = Vector2(645, 306)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled76" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=591627740]
+position = Vector2(645, 318)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled77" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=843316357]
+position = Vector2(645, 330)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled78" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1515077564]
+position = Vector2(645, 342)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled79" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=909133706]
+position = Vector2(645, 354)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled80" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=532096642]
+position = Vector2(645, 366)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled81" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1328741057]
+position = Vector2(645, 378)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled82" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1042408340]
+position = Vector2(645, 390)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled83" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1165247418]
+position = Vector2(645, 402)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled84" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1349672398]
+position = Vector2(645, 414)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled85" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=640933976]
+position = Vector2(645, 426)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled86" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=832046141]
+position = Vector2(645, 438)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled87" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=939402751]
+position = Vector2(645, 450)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled88" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1708003779]
+position = Vector2(645, 462)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled89" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=282645524]
+position = Vector2(645, 474)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled90" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=598380456]
+position = Vector2(645, 486)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled91" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1282848648]
+position = Vector2(645, 498)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled92" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=869492289]
+position = Vector2(645, 510)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled93" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=644832244]
+position = Vector2(645, 522)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled94" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1169437165]
+position = Vector2(645, 534)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled95" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=2134491648]
+position = Vector2(645, 546)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled96" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1024690887]
+position = Vector2(645, 558)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled97" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1394105776]
+position = Vector2(645, 570)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled98" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=646065654]
+position = Vector2(645, 582)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled99" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=196054318]
+position = Vector2(645, 594)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled100" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1632935418]
+position = Vector2(645, 606)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled101" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1179578288]
+position = Vector2(645, 618)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled102" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1550767018]
+position = Vector2(645, 630)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled103" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=458882797]
+position = Vector2(645, 642)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled104" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1593532176]
+position = Vector2(645, 654)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled105" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1453811357]
+position = Vector2(645, 666)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled106" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=892535697]
+position = Vector2(645, 678)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled107" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=2104079142]
+position = Vector2(645, 690)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled108" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=379495708]
+position = Vector2(645, 702)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled109" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1822156850]
+position = Vector2(645, 714)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled110" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1589374511]
+position = Vector2(645, 726)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled111" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1743237596]
+position = Vector2(645, 738)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled112" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=865401531]
+position = Vector2(645, 750)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled113" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1459763523]
+position = Vector2(645, 762)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled114" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=193201547]
+position = Vector2(645, 774)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled115" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=743740240]
+position = Vector2(645, 786)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled116" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=424186654]
+position = Vector2(645, 798)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled117" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1792073680]
+position = Vector2(645, 810)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled118" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1202875583]
+position = Vector2(645, 822)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled119" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=50138353]
+position = Vector2(645, 834)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled120" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1726669088]
+position = Vector2(645, 846)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled121" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=315014683]
+position = Vector2(645, 858)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled122" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=27936239]
+position = Vector2(645, 870)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled123" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1828448323]
+position = Vector2(645, 882)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled124" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=62118577]
+position = Vector2(645, 894)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled125" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=458621964]
+position = Vector2(645, 906)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled126" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1367915097]
+position = Vector2(645, 918)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled127" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=410163871]
+position = Vector2(645, 930)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled128" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=474969553]
+position = Vector2(645, 942)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled129" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1355907304]
+position = Vector2(645, 954)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled130" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=213400658]
+position = Vector2(645, 966)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled131" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1439076744]
+position = Vector2(645, 978)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled132" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=60028370]
+position = Vector2(645, 990)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled133" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=927992134]
+position = Vector2(645, 1002)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled134" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1373612221]
+position = Vector2(645, 1014)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled135" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1256225659]
+position = Vector2(645, 1026)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled136" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1989964780]
+position = Vector2(645, 1038)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled137" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1666353542]
+position = Vector2(645, 1050)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled138" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1498021157]
+position = Vector2(645, 1062)
+texture = ExtResource("4_lb6bl")
+
+[node name="ButtonSquareDisabled139" type="Sprite2D" parent="Deko-UI/Vertikal" unique_id=1184510872]
+position = Vector2(645, 1074)
+texture = ExtResource("4_lb6bl")
+
+[node name="Back" type="Button" parent="." unique_id=1283890248]
+z_index = 20
+custom_minimum_size = Vector2(353, 0)
+offset_left = 143.0
+offset_top = 1000.0
+offset_right = 496.0
+offset_bottom = 1073.0
+size_flags_horizontal = 4
+offset_transform_visual_only = false
+theme_override_colors/font_color = Color(0.6186136, 0, 0.1749174, 1)
+theme_override_fonts/font = ExtResource("3_lb6bl")
+theme_override_font_sizes/font_size = 75
+text = "Back to menu"
+flat = true
+
+[connection signal="pressed" from="Crew/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Weapons/Start Run" to="." method="_on_start_run_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

@@ -1,0 +1,203 @@
+[gd_scene format=3 uid="uid://bcllk2m417cgw"]
+
+[ext_resource type="Script" uid="uid://dc0cfhd3qu72w" path="res://Scripts/main_menu.gd" id="1_ce3w2"]
+[ext_resource type="FontFile" uid="uid://d3d1ja8xnks50" path="res://Assets/Fonts/healzone-pixel-by-thUg-inc.ttf" id="2_n45e2"]
+[ext_resource type="FontFile" uid="uid://c38y7h8bvihru" path="res://Assets/Fonts/PixelMiddle.ttf" id="3_opfnp"]
+[ext_resource type="Texture2D" uid="uid://cknghahsn3d78" path="res://Assets/Images/pixelart_starfield.png" id="4_ce3w2"]
+
+[node name="Main Menu" type="Node2D" unique_id=1514193999]
+script = ExtResource("1_ce3w2")
+
+[node name="Title" type="Label" parent="." unique_id=703964021]
+offset_right = 1920.0
+offset_bottom = 500.0
+theme_override_colors/font_color = Color(0, 0.122755505, 0.25567222, 1)
+theme_override_colors/font_shadow_color = Color(0.61960787, 0, 0.1764706, 1)
+theme_override_constants/shadow_offset_x = 9
+theme_override_constants/shadow_offset_y = 7
+theme_override_fonts/font = ExtResource("2_n45e2")
+theme_override_font_sizes/font_size = 150
+text = "Ion Saber"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1255498122]
+offset_top = 500.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="MainButtons" type="VBoxContainer" parent="CenterContainer" unique_id=1364156622]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="CenterContainer/MainButtons" unique_id=592671901]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0.12156863, 0.25490198, 1)
+theme_override_colors/font_outline_color = Color(1, 0.3407105, 0.33304214, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 75
+text = "Start Run"
+flat = true
+
+[node name="Settings" type="Button" parent="CenterContainer/MainButtons" unique_id=462646117]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.12156863, 0.25490198, 1)
+theme_override_colors/font_outline_color = Color(0.61960787, 0, 0.1764706, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 75
+text = "Settings"
+flat = true
+
+[node name="Credits" type="Button" parent="CenterContainer/MainButtons" unique_id=825037815]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.12156863, 0.25490198, 1)
+theme_override_colors/font_outline_color = Color(1, 0.3407105, 0.33304214, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 75
+text = "Credits"
+flat = true
+
+[node name="Quit" type="Button" parent="CenterContainer/MainButtons" unique_id=1631737210]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.12156863, 0.25490198, 1)
+theme_override_colors/font_outline_color = Color(1, 0.3407105, 0.33304214, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 75
+text = "Quit Game"
+flat = true
+
+[node name="SettingsMenu" type="VBoxContainer" parent="CenterContainer" unique_id=1210038825]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Fullscreen" type="CheckBox" parent="CenterContainer/SettingsMenu" unique_id=763101077]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.5372549, 0.5254902, 0.7058824, 1)
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 75
+text = "fullscreen"
+
+[node name="mainVolSlider" type="HSlider" parent="CenterContainer/SettingsMenu" unique_id=1789433871]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="Label" type="Label" parent="CenterContainer/SettingsMenu/mainVolSlider" unique_id=2080508360]
+custom_minimum_size = Vector2(353, 55)
+layout_mode = 0
+offset_top = -16.0
+offset_right = 353.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.53830904, 0.5244701, 0.7053802, 1)
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 40
+text = "Main Volume"
+horizontal_alignment = 1
+
+[node name="musicVolSlider" type="HSlider" parent="CenterContainer/SettingsMenu" unique_id=880203050]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="Label" type="Label" parent="CenterContainer/SettingsMenu/musicVolSlider" unique_id=2144583222]
+custom_minimum_size = Vector2(353, 55)
+layout_mode = 0
+offset_top = -16.0
+offset_right = 353.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.53830904, 0.5244701, 0.7053802, 1)
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 40
+text = "Music Volume"
+horizontal_alignment = 1
+
+[node name="sfxVolSlider" type="HSlider" parent="CenterContainer/SettingsMenu" unique_id=1849680587]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="Label" type="Label" parent="CenterContainer/SettingsMenu/sfxVolSlider" unique_id=1696784816]
+custom_minimum_size = Vector2(353, 55)
+layout_mode = 0
+offset_top = -16.0
+offset_right = 353.0
+offset_bottom = 39.0
+theme_override_colors/font_color = Color(0.53830904, 0.5244701, 0.7053802, 1)
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 40
+text = "SFX Volume"
+horizontal_alignment = 1
+
+[node name="VolReset" type="Button" parent="CenterContainer/SettingsMenu" unique_id=1710630920]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.5372549, 0.5254902, 0.7058824, 1)
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 35
+text = "Reset Volume"
+flat = true
+
+[node name="Back" type="Button" parent="CenterContainer/SettingsMenu" unique_id=1002644236]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6186136, 0, 0.1749174, 1)
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 75
+text = "Back to menu"
+flat = true
+
+[node name="CreditsMenu" type="VBoxContainer" parent="CenterContainer" unique_id=702647605]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="CenterContainer/CreditsMenu" unique_id=101260897]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.53830904, 0.5244701, 0.7053802, 1)
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 85
+text = "2026 - present
+Made by Drogen-Quader-Geschwader"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="CenterContainer/CreditsMenu" unique_id=1529235503]
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6186136, 0, 0.1749174, 1)
+theme_override_fonts/font = ExtResource("3_opfnp")
+theme_override_font_sizes/font_size = 75
+text = "back to menu"
+flat = true
+
+[node name="PixelartStarfield" type="Sprite2D" parent="." unique_id=1756890180]
+show_behind_parent = true
+position = Vector2(964.0001, 584.9998)
+scale = Vector2(6.1062503, 6.1062503)
+texture = ExtResource("4_ce3w2")
+
+[connection signal="pressed" from="CenterContainer/MainButtons/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/Credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="CenterContainer/MainButtons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="CenterContainer/SettingsMenu/Fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="value_changed" from="CenterContainer/SettingsMenu/mainVolSlider" to="." method="_on_main_vol_slider_value_changed"]
+[connection signal="value_changed" from="CenterContainer/SettingsMenu/musicVolSlider" to="." method="_on_music_vol_slider_2_value_changed"]
+[connection signal="value_changed" from="CenterContainer/SettingsMenu/sfxVolSlider" to="." method="_on_sfx_vol_slider_3_value_changed"]
+[connection signal="pressed" from="CenterContainer/SettingsMenu/VolReset" to="." method="_on_vol_reset_pressed"]
+[connection signal="pressed" from="CenterContainer/SettingsMenu/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CenterContainer/CreditsMenu/Back" to="." method="_on_back_pressed"]

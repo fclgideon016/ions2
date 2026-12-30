@@ -1,0 +1,10 @@
+Midnight: 001f41
+Supernova Orange: ff5755
+
+Vibrant Red: 9e002d
+
+Lavender: 8986b4
+Lavender bg: 07060fd2
+
+
+Sunny Peach: ffb39d

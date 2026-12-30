@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CrewMember" format=3 uid="uid://i842dd5qs6xx"]
+
+[ext_resource type="Script" uid="uid://clem2edmlpmyn" path="res://Scripts/crew_member.gd" id="1_6x3an"]
+
+[resource]
+script = ExtResource("1_6x3an")
+metadata/_custom_type_script = "uid://clem2edmlpmyn"

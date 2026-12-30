@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://fwacnn415d6k"]
+
+[ext_resource type="Texture2D" uid="uid://cknghahsn3d78" path="res://Assets/Images/pixelart_starfield.png" id="1_tnsjp"]
+[ext_resource type="Script" uid="uid://refkv0yd5jdr" path="res://Scripts/fight.gd" id="1_vvs45"]
+[ext_resource type="Texture2D" uid="uid://dpgefd5ynk1dw" path="res://Assets/Sprites/scifi-hud-kit-lite-r4/color/x4/panels/panel_medium.png" id="3_624cx"]
+[ext_resource type="Texture2D" uid="uid://cur17gm32v8mv" path="res://Assets/Sprites/sci_fi_fleet_v1_free/png/ships/ship_terran_fighter_01.png" id="3_f2wba"]
+[ext_resource type="FontFile" uid="uid://c38y7h8bvihru" path="res://Assets/Fonts/PixelMiddle.ttf" id="4_f2wba"]
+[ext_resource type="Texture2D" uid="uid://0yt02qv5pewu" path="res://Assets/Sprites/sci_fi_fleet_v1_free/png/ships/ship_alien_crescent_01.png" id="4_kbr77"]
+[ext_resource type="Texture2D" uid="uid://yh5bdaqte35i" path="res://Assets/Sprites/scifi-hud-kit-lite-r4/color/x1/panels/panel_medium.png" id="6_kbr77"]
+
+[node name="Fight" type="Node2D" unique_id=2020974778]
+script = ExtResource("1_vvs45")
+
+[node name="PixelartStarfield" type="Sprite2D" parent="." unique_id=1311947772]
+position = Vector2(959, 943)
+scale = Vector2(6.05625, 6.05625)
+texture = ExtResource("1_tnsjp")
+
+[node name="PanelMedium" type="Sprite2D" parent="." unique_id=49838587]
+position = Vector2(284.00003, 852)
+scale = Vector2(1.2452618, 1.3066015)
+texture = ExtResource("3_624cx")
+
+[node name="PlayerShip" type="Sprite2D" parent="." unique_id=1717055425]
+position = Vector2(313, 370)
+texture = ExtResource("3_f2wba")
+
+[node name="PlayerLabel" type="Label" parent="." unique_id=1763452138]
+unique_name_in_owner = true
+offset_left = 98.0
+offset_top = 744.0
+offset_right = 138.0
+offset_bottom = 775.0
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 35
+horizontal_alignment = 1
+
+[node name="EnemyShip" type="Sprite2D" parent="." unique_id=599817060]
+position = Vector2(1562.935, 370)
+texture = ExtResource("4_kbr77")
+flip_h = true
+
+[node name="EnemyLabel" type="Label" parent="." unique_id=1619956181]
+unique_name_in_owner = true
+offset_left = 1562.935
+offset_top = 50.0
+offset_right = 1602.935
+offset_bottom = 73.0
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 25
+horizontal_alignment = 1
+
+[node name="Win" type="Node2D" parent="." unique_id=1285806595]
+visible = false
+position = Vector2(960, 540)
+
+[node name="Sprite2D" type="Sprite2D" parent="Win" unique_id=950274616]
+scale = Vector2(10, 10)
+texture = ExtResource("6_kbr77")
+
+[node name="Label" type="Label" parent="Win" unique_id=1567946618]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -225.0
+offset_top = -160.0
+offset_right = 225.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 180
+text = "Victory"
+horizontal_alignment = 1
+
+[node name="Continue" type="Button" parent="Win" unique_id=1163246927]
+z_index = 20
+custom_minimum_size = Vector2(180, 60)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -114.0
+offset_top = 60.0
+offset_right = 114.0
+offset_bottom = 133.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6186136, 0, 0.1749174, 1)
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 75
+text = "Continue"
+flat = true
+
+[node name="Lose" type="Node2D" parent="." unique_id=549214633]
+visible = false
+position = Vector2(960, 540)
+
+[node name="Sprite2D" type="Sprite2D" parent="Lose" unique_id=1820262205]
+scale = Vector2(10, 10)
+texture = ExtResource("6_kbr77")
+
+[node name="Label" type="Label" parent="Lose" unique_id=2042256238]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -225.0
+offset_top = -160.0
+offset_right = 225.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.61960787, 0, 0.1764706, 1)
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 180
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="Back2Menu" type="Button" parent="Lose" unique_id=535707663]
+z_index = 20
+custom_minimum_size = Vector2(180, 60)
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -114.0
+offset_top = 60.0
+offset_right = 114.0
+offset_bottom = 133.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.6186136, 0, 0.1749174, 1)
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 75
+text = "Back to Menu"
+flat = true
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1849259618]
+visible = false
+offset_left = 30.0
+offset_top = 700.0
+offset_right = 480.0
+offset_bottom = 1050.0
+color = Color(0.02745098, 0.023529412, 0.05882353, 0.8235294)
+
+[node name="Player Stats" type="VBoxContainer" parent="." unique_id=891130169]
+custom_minimum_size = Vector2(365, 280)
+custom_maximum_size = Vector2(365, 280)
+offset_left = 99.0
+offset_top = 787.0
+offset_right = 509.0
+offset_bottom = 1067.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Player Stats" unique_id=2089250613]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Evade" type="Label" parent="Player Stats/HBoxContainer3" unique_id=1285492975]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 35
+text = "Evade: "
+
+[node name="EvadeValue" type="Label" parent="Player Stats/HBoxContainer3" unique_id=1108928808]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 35
+horizontal_alignment = 2
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Player Stats" unique_id=1142372484]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Profit" type="Label" parent="Player Stats/HBoxContainer4" unique_id=174231342]
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 35
+text = "Profit: "
+
+[node name="ProfitValue" type="Label" parent="Player Stats/HBoxContainer4" unique_id=459601497]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(205, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_f2wba")
+theme_override_font_sizes/font_size = 35
+horizontal_alignment = 2
+
+[connection signal="pressed" from="Win/Continue" to="." method="_on_continue_pressed"]
+[connection signal="pressed" from="Lose/Back2Menu" to="." method="_on_back_2_menu_pressed"]

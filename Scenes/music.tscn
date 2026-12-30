@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://buld500oqfyiv"]
+
+[ext_resource type="AudioStream" uid="uid://j1i1fnmpd0kp" path="res://Assets/Cyber _ 130 BPM _ D# Minor _ @_oli_oxen_ _ FULL.wav" id="1_fbmny"]
+
+[node name="Music" type="Node2D" unique_id=1465747053]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2127445484]
+stream = ExtResource("1_fbmny")
+autoplay = true
+bus = &"MUSIC"
